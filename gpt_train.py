@@ -297,7 +297,9 @@ def main(
 
     # Create checkpoint directory based on model config and settings
     checkpoint_dir = os.path.join(
-        f"{MODEL_DIR}/model_checkpoints", f"{config_name}_{setting_name}"
+        # f"{MODEL_DIR}/model_checkpoints", f"{config_name}_{setting_name}"
+        f"{MODEL_DIR}/model_checkpoints"
+
     )
 
     # More frequent evaluation for faster feedback
@@ -340,8 +342,14 @@ if __name__ == "__main__":
                 timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
 
                 # Create a unique run directory
+                """
+                # remove this since it caused an error, folder name was too long
                 run_dir = os.path.join(
                     MODEL_DIR, f"{config_name}_{setting_name}_{timestamp}"
+                )
+                """
+                run_dir = os.path.join(
+                    MODEL_DIR, f"{timestamp}"
                 )
                 os.makedirs(run_dir, exist_ok=True)
 
