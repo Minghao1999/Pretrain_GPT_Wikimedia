@@ -46,6 +46,7 @@ TRAINING_SETTINGS = {
     #     "gradient_accumulation_steps": 4,
     #     "max_grad_norm": 1.0,
     # },
+
     # "Foundation better_quality": {
     #     "learning_rate": 2e-4,  # Slightly lower for more stable training
     #     "num_epochs": 50,  # Train for more epochs to improve generalization
@@ -55,19 +56,21 @@ TRAINING_SETTINGS = {
     #     "gradient_accumulation_steps": 8,  # Effective batch size = batch_size * grad_accum_steps
     #     "max_grad_norm": 1.0,
     # },
+
     "fast": {
         "learning_rate": 1e-3,  # Higher learning rate for faster convergence
         "num_epochs": 2,  # Fewer epochs
         "batch_size": 4,  # Larger batch size if memory allows
         "weight_decay": 0.1,
     },
+
     # "slow": {
     #     "learning_rate": 5e-4,
     #     "num_epochs": 4,
     #     "batch_size": 2,
     #     "weight_decay": 0.01,
     # },
-    # Add more training settings as needed
+
 }
 
 #  Folder CONFIG

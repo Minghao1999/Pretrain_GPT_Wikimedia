@@ -217,7 +217,7 @@ def plot_losses(epochs_seen, tokens_seen, train_losses, val_losses):
     # plt.show()
 
 
-def main(
+def gpt_train(
     gpt_config,
     settings,
     filename="dataset/wiki_1K_Lines.txt",
@@ -342,13 +342,9 @@ if __name__ == "__main__":
                 timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
 
                 # Create a unique run directory
-                """
-                # remove this since it caused an error, folder name was too long
                 run_dir = os.path.join(
-                    MODEL_DIR, f"{config_name}_{setting_name}_{timestamp}"
-                )
-                """
-                run_dir = os.path.join(
+                    # remove this since it caused an error, folder name was too long
+                    # MODEL_DIR, f"{config_name}_{setting_name}_{timestamp}"
                     MODEL_DIR, f"{timestamp}"
                 )
                 os.makedirs(run_dir, exist_ok=True)
@@ -365,7 +361,7 @@ if __name__ == "__main__":
                 # Initiate training
                 ###########################
 
-                train_losses, val_losses, tokens_seen, model = main(
+                train_losses, val_losses, tokens_seen, model = gpt_train(
                     GPT_CONFIG, TRAIN_SETTINGS, datapath, config_name, setting_name
                 )
 
