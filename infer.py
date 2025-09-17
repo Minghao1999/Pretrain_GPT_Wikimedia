@@ -50,7 +50,15 @@ def load_model_and_infer(
 
 if __name__ == "__main__":
     import argparse
-    from config import MODEL_CONFIGS
+    # from config import MODEL_CONFIGS
+    
+    from config import (
+        MODEL_CONFIGS,
+        TRAINING_SETTINGS,
+        MODEL_DIR,
+        DATA_SOURCE,
+    )  # model and training setting
+
 
     parser = argparse.ArgumentParser(description="Inference for GPT Model")
     parser.add_argument("--input", type=str, required=True, help="Input text")
@@ -68,14 +76,12 @@ if __name__ == "__main__":
         raise ValueError(f"Invalid model_config '{args.model_config}'")
 
     GPT_CONFIG = MODEL_CONFIGS[args.model_config]
+
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
     # map config → paths
     model_names = {
-        "gpt2_original": [
-            "gpt2_original_Foundation better_quality_2025-05-16_05-39-43/final_model_2025-05-16_05-39-43.pth"
-        ],
-        # "small": ["small_fast_2025-05-17_13-31-59/final_model_2025-05-17_13-31-59.pth"],
+        "small": ["2025-09-14_14-13-41/final_model_2025-09-14_14-13-41.pth"],
     }
 
     for model_rel_path in model_names[args.model_config]:
