@@ -35,7 +35,8 @@ model_config = {
 
 # === Step 4: Load tokenizer ===
 tokenizer = tiktoken.get_encoding("gpt2")
-prompt = "The rise of artificial intelligence"
+# prompt = "The rise of artificial intelligence"
+prompt = " the capital of French is"
 input_ids = torch.tensor(tokenizer.encode(prompt)).unsqueeze(0)
 
 # === Step 5: Load model ===
@@ -45,7 +46,7 @@ model.eval()
 
 
 # === Step 6: Generate ===
-def generate(model, idx, max_new_tokens=50):
+def generate(model, idx, max_new_tokens=10):
     for _ in range(max_new_tokens):
         idx_cond = idx[:, -model_config["context_length"] :]
         with torch.no_grad():
