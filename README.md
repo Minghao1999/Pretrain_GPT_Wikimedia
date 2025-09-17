@@ -13,12 +13,14 @@ Below is a demonstration of the GPT model's inference process:
 ## Learning Objectives
 
 By completing this project, you will:
+- **Experience GPT Text Generation**: Start with a pretrained model to see immediate results
 - Understand the core concepts of transformer architecture
 - Learn how to implement attention mechanisms
 - Master the process of training large language models
 - Gain practical experience with PyTorch
 - Learn about tokenization and text preprocessing
 - Understand model evaluation and inference
+- **Compare Training Approaches**: See the difference between pretrained and custom-trained models
 
 ## GPT Architecture Overview
 
@@ -73,7 +75,8 @@ LLM_Bootcamp_Pretrain_GPT_Wikimedia/
 ├── gpt_train.py      # Main training script
 ├── gpt_dataset.py    # Dataset handling
 ├── transformer.py    # Transformer model implementation
-├── infer.py          # Inference script
+├── infer.py          # Inference script for trained models
+├── hf_infer.py       # Inference script for Hugging Face pretrained models
 ├── config.py         # Model and training configurations
 ├── requirements.txt  # Dependencies
 └── assets/          # Project resources
@@ -119,8 +122,62 @@ The `TRAINING_SETTINGS` dictionary provides different training setups. For examp
 
 ## Getting Started
 
-1. **Hugging Face Authentication**
-   Create a `.env` file in the project root and add your Hugging Face token:
+### Quick Start with Pretrained Model
+
+Before training your own model, you can try inference with a pretrained GPT model from Hugging Face. We provide access to the [bayes_mini model](https://huggingface.co/faizack/bayes_mini) - a custom GPT-2 (124M) language model trained from scratch on ~20 GB of English Wikipedia data.
+
+#### Model Specifications
+- **Architecture**: GPT-2 Small (124M parameters)
+- **Layers**: 12 transformer layers with 12 attention heads
+- **Hidden Size**: 768 dimensions
+- **Context Length**: 1024 tokens
+- **Vocabulary Size**: 50,257 tokens
+- **Dropout**: 0.1
+- **Training Data**: Cleaned English Wikipedia (~20 GB)
+
+#### Training Configuration
+- **Optimizer**: Foundation better_quality settings
+- **Hardware**: NVIDIA GeForce RTX 4060 (8 GB VRAM)
+- **Epochs**: 50
+- **Batch Size**: 4 (with gradient accumulation steps: 8 → effective batch size: 32)
+- **Learning Rate**: 2e-4
+- **Warmup Steps**: 2000
+- **Weight Decay**: 0.01
+
+#### Quick Inference Setup
+
+1. **Install Dependencies**
+   ```bash
+   pip install torch transformers tiktoken huggingface_hub
+   ```
+
+2. **Run Pretrained Model Inference**
+   ```bash
+   python hf_infer.py
+   ```
+   
+   This script automatically:
+   - Downloads the pretrained model from Hugging Face (`faizack/bayes_mini`)
+   - Loads the model configuration and weights
+   - Generates text from the prompt "The rise of artificial intelligence"
+   - Displays the generated text in the terminal
+
+   The pretrained model provides a quick way to see GPT text generation in action without the need for training. You can experience the quality of a model trained on Wikipedia data before deciding to train your own.
+
+#### Why Start with Pretrained Model?
+- **Immediate Results**: See GPT text generation in action within minutes
+- **Quality Benchmark**: Understand what a well-trained model can achieve
+- **Learning Reference**: Compare your training results against the pretrained model
+- **No GPU Required**: The inference runs on CPU, making it accessible to everyone
+
+### Training Your Own Model
+
+If you want to train your own GPT model from scratch, follow these steps:
+
+1. **Hugging Face Authentication (Optional)**
+   **Note**: The HF token is only required if you want to push your trained model to Hugging Face Hub. You can skip this step if you only want to train locally.
+   
+   If you want to export your model to Hugging Face, create a `.env` file in the project root:
    ```bash
    # Create .env file
    echo "HF_TOKEN=your_hugging_face_token_here" > .env
@@ -129,7 +186,7 @@ The `TRAINING_SETTINGS` dictionary provides different training setups. For examp
    To get your Hugging Face token:
    - Sign up or login at [Hugging Face](https://huggingface.co/)
    - Go to Settings → Access Tokens
-   - Create a new token with read access
+   - Create a new token with write access (needed for pushing models)
    - Copy the token and paste it in your .env file
 
 2. **Dataset Preparation**
@@ -157,8 +214,8 @@ The `TRAINING_SETTINGS` dictionary provides different training setups. For examp
    - Loss tracking and visualization
    - Model checkpointing
 
-5. **Inference**
-   Use the `infer.py` script to generate text from a trained model.
+5. **Inference with Your Trained Model**
+   Use the `infer.py` script to generate text from your trained model.
 
    ### Steps for Inference:
    - Ensure the trained model is saved in the `models/` directory.
@@ -178,28 +235,6 @@ The `TRAINING_SETTINGS` dictionary provides different training setups. For examp
    ```
 
    The generated text will be displayed in the terminal.
-
-6. Export Model to Hugging Face
-
-```bash
-python export_to_hf.py
-```
-
-This script saves and pushes the trained model, config, tokenizer config, and code to the Hugging Face Hub.
-
----
-
-###  Run Inference from Hugging Face
-
-```bash
-python hf_infer.py
-```
-
-This script:
-- Downloads the model from Hugging Face
-- Loads the custom architecture from `modeling_gpt2_custom.py`
-- Runs text generation using your prompt
-
 
 ## Training Details
 
