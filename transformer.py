@@ -314,6 +314,7 @@ if __name__ == "__main__":
         idx=encoded_tensor,
         max_new_tokens=10,
         context_size=GPT_CONFIG_124M["context_length"],
+        tokenizer=tokenizer
     )
     decoded_text = tokenizer.decode(out.squeeze(0).tolist())
 
