@@ -1,18 +1,6 @@
 # Different model configurations for  comparison
 MODEL_CONFIGS = {
-    """
-    "gpt2_original": {
-        # Original GPT-2 (124M parameters) configuration
-        "vocab_size": 50257,  # GPT-2 vocabulary size
-        "context_length": 1024,  # Original GPT-2 context window
-        "emb_dim": 768,  # Embedding dimension for GPT-2 small
-        "n_heads": 12,  # Number of attention heads
-        "n_layers": 12,  # Number of transformer layers
-        "drop_rate": 0.1,  # Dropout rate
-        "qkv_bias": True,  # Query-key-value bias enabled
-    },
-    """
-
+    
     "small": {
          "vocab_size": 50257,  # Vocabulary size
          "context_length": 128,  # Shorter context length for faster training
@@ -23,16 +11,6 @@ MODEL_CONFIGS = {
          "qkv_bias": False,  # Query-key-value bias
      },
      
-    # "medium": {
-    #     "vocab_size": 50257,
-    #     "context_length": 256,  # Medium context length
-    #     "emb_dim": 512,
-    #     "n_heads": 8,
-    #     "n_layers": 6,
-    #     "drop_rate": 0.1,
-    #     "qkv_bias": True,
-    # },
-    # # Add more model configs as needed
 }
 
 # Different training settings for faster/slower training comparisons
